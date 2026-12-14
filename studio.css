@@ -25,12 +25,21 @@ h2{font:900 min(10.45vw,184px)/.98 Archivo,Arial,sans-serif;letter-spacing:-.063
 em{display:block;font-style:normal}
 
 .site-header{border-bottom:1px solid #242424}
-#home{width:min(90%,1700px);margin:auto;min-height:calc(100svh - 81px);padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:center;column-gap:4vw}
+#home{width:min(90%,1700px);margin:auto;min-height:calc(100svh - 81px);padding:0;display:grid;grid-template-columns:100%;grid-template-rows:1fr auto;align-items:center;column-gap:4vw}
 .intro-copy{padding:clamp(40px,7vh,94px) 0}
 .job{display:flex;align-items:center;gap:14px;font:600 clamp(17px,1.6vw,29px) Archivo;letter-spacing:-.03em}
 .job:before{content:"";width:10px;height:10px;background:var(--red)}
-h1{font:800 min(8vw,151px)/.92 Archivo;letter-spacing:-.075em;margin:24px 0 26px -.045em}
-h1 span{color:var(--red)}
+h1{font:800 min(9.55vw,180px)/.96 Archivo;letter-spacing:-.055em;margin:24px 0 26px -.045em}
+h1>span{white-space:nowrap}
+h1 span span{color:var(--red)}
+.intro-summary{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;margin-top:clamp(38px,7vh,90px)}
+.intro-tools{font:11px var(--mono);color:var(--muted);align-self:start}
+.intro-tools>span{text-transform:uppercase;letter-spacing:.12em}
+.intro-tools div{border-top:1px solid var(--line);margin-top:18px;padding-top:24px;display:flex;justify-content:space-between;color:var(--paper)}
+.intro-tools div span{display:grid;justify-items:center;gap:12px}
+.intro-tools img{object-fit:contain}
+.intro-tools img[src*="apachekafka"]{filter:brightness(0) invert(1)}
+.intro-foot{font:12px var(--mono)}
 .pitch{font-size:clamp(17px,1.35vw,24px);line-height:1.55;color:#c6c3bc;max-width:48ch;text-wrap:pretty}
 .intro-actions,.intro-actions a,.intro-foot,.intro-foot div{display:flex;align-items:center}
 .intro-actions{gap:clamp(18px,2.3vw,42px);margin-top:32px}
@@ -38,27 +47,19 @@ h1 span{color:var(--red)}
 .intro-actions a:first-child{background:var(--red);color:#090909;padding:0 22px;border-radius:5px;transition:background .2s}
 .intro-actions a:first-child:hover{background:var(--paper)}
 .intro-actions [aria-hidden]{font:20px Arial}
-.spotlight{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:start;justify-content:space-between;overflow:hidden;border-radius:16px;background:#112335;height:clamp(420px,min(65svh,43vw),720px);padding:clamp(20px,2.3vw,44px);color:white}
-.spotlight:hover{color:white}
-.spotlight img,.spotlight:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;transition:transform .55s}
-.spotlight:before{content:"";z-index:-1;background:linear-gradient(#060d1960,transparent 30%,transparent 46%,#030811ed 100%)}
-.spotlight:hover img{transform:scale(1.04)}
-.spot-label,.spot-stack,.intro-foot{font:12px var(--mono)}
-.spot-label{background:#080b10cf;border:1px solid #ffffff40;border-radius:4px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;padding:9px 12px}
-.spot-info{display:grid;gap:9px;font-size:15px}
-.spot-info strong{font:650 clamp(24px,2.55vw,48px)/1.08 Archivo;letter-spacing:-.055em}
-.spot-arrow{position:absolute;right:2.3vw;bottom:2.3vw;font:30px Arial}
 .intro-foot{grid-column:1/-1;justify-content:space-between;border-top:1px solid var(--line);color:#b8b5ae;padding:16px 0}
 .intro-foot div{gap:24px}
 .intro-foot a{padding-block:12px}
-#flight{scroll-margin-top:5vh}
 @media(max-width:900px){
 #home{display:block;width:calc(100% - 40px);min-height:0}
-h1{font-size:min(16vw,108px);margin-block:18px}
+h1{font-size:min(15.8vw,124px);margin-block:18px}
+h1>span{display:block}
+.intro-summary{display:block;margin-top:28px}
+.intro-tools{display:block;margin:42px 0 0;max-width:500px;font-size:10px}
+.intro-tools img{width:28px;height:28px}
+.intro-tools div{padding-top:18px;margin-top:12px}
 .intro-copy{padding:40px 0 32px}
 .pitch{max-width:58ch}
-.spotlight{height:clamp(280px,66vw,420px)}
-.spot-arrow{right:20px;bottom:18px;font-size:22px}
 .intro-actions{margin-top:24px}
 .intro-actions a{font-size:14px;gap:6px}
 .intro-actions a:first-child{padding-inline:15px}
@@ -69,9 +70,6 @@ h1{font-size:min(16vw,108px);margin-block:18px}
 .intro-actions{gap:12px}
 .intro-actions a{font-size:13px}
 .intro-actions a:first-child{padding-inline:11px}
-.spot-info strong{font-size:21px}
-.spot-stack{font-size:10px}
-.spot-arrow{display:none}
 }
 @keyframes rise{from{opacity:0;transform:translateY(35px);filter:blur(6px)}}
 .label,.filter-row,footer,summary{justify-content:space-between}
