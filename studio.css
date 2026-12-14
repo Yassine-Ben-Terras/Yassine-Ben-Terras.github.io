@@ -98,12 +98,12 @@ h2{font-size:min(6vw,108px);font-weight:800}
 .tools li:hover{border-color:var(--red)}
 .tools strong{display:block;font:600 24px Archivo;letter-spacing:-.04em;margin:24px 0 8px}
 .tools li>span,.tags,.cert-verify{font:11px var(--mono);color:var(--muted)}
-.gallery{background:#0a0a0b;padding-block:16vh}
-.project{align-items:start;gap:3vw}
+.gallery{background:#0a0a0b;padding-block:clamp(44px,5vw,84px);display:grid;gap:clamp(52px,6vw,100px)}
+.project{align-items:center;gap:3vw}
 .project-body{min-width:0;overflow-wrap:anywhere}
 summary::-webkit-details-marker{display:none}
 .project[hidden]{display:none}
-.project:not(:last-child){margin-bottom:20vh}
+
 .project:nth-child(even){grid-template-columns:.8fr 1.2fr}
 .project:nth-child(even) .visual{order:2}
 .visual{display:flex;aspect-ratio:16/9;perspective:1500px}
@@ -116,9 +116,9 @@ summary::-webkit-details-marker{display:none}
 .shown:not(.visual){animation:rise .7s both}
 .project-top{margin:20px 0 10px}
 .project h3,.certification h3{font:600 clamp(28px,3.35vw,70px)/1.02 Archivo;letter-spacing:-.055em}
-.project-summary,.tags,details{margin:18px 0}
+.project-summary,.tags{margin:16px 0}
 .tags,.pipeline{display:flex;flex-wrap:wrap;gap:12px}
-summary{border-block:1px solid var(--line);font:12px var(--mono);cursor:pointer;padding:14px 0}
+summary{font:600 15px "Inter Tight";cursor:pointer}
 .detail-plus{color:var(--red);font-size:20px}
 details[open] .detail-plus{transform:rotate(45deg)}
 .project-details li,.pipeline{margin-block:12px}
@@ -158,7 +158,24 @@ details[open] .detail-plus{transform:rotate(45deg)}
 .intro-foot a,.project-link,.email-link,#copy-email,.contact-links a{display:inline-flex;align-items:center;gap:10px}
 .intro-foot a{gap:6px}
 .intro-foot svg{width:16px;height:16px}
-.project-link{border:1px solid #534f47;border-radius:6px;padding:12px 16px;font:600 15px 'Inter Tight';transition:background .2s,color .2s}
+
+.project-body{container-type:inline-size}
+.project-actions{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:16px}
+.project-actions summary,.project-link{border:1px solid #534f47;border-radius:6px;min-height:46px;justify-content:center;padding:8px 10px;gap:8px;font:600 15px 'Inter Tight';transition:background .2s,color .2s}
+.project-actions summary:hover{border-color:var(--paper)}
+.project-actions details[open]{grid-column:1/-1}
+.project-link{background:#1a1918}
+@container(max-width:450px){
+.project-actions{gap:8px}
+.project-actions summary,.project-link{font-size:13px;padding:7px;gap:5px}
+.project-link>span:last-child{display:none}
+.project-link svg{width:17px;flex:none}
+}
+@container(max-width:360px){
+.project-actions{grid-template-columns:1fr 1.25fr}
+.project-actions summary,.project-link{font-size:12px;text-align:center;line-height:1.2;min-height:50px}
+}
+
 .project-link:hover,.project-link:focus-visible{background:var(--paper);color:#080808}
 .project-link>span:last-child{margin-left:6px;color:var(--red);font-size:18px}
 .contact-actions{display:grid;grid-template-columns:1.2fr .8fr;column-gap:4vw;align-items:center}
@@ -201,12 +218,13 @@ nav{display:none}nav.is-open{display:flex;position:absolute;top:100%;left:0;righ
 @media(max-width:800px){
 .split,.heading,.project,.project:nth-child(even){grid-template-columns:1fr;gap:32px}
 .project:nth-child(even) .visual{order:0}
+.project{gap:20px}
 h2,.split h2,:lang(fr) h2{font-size:10vw}
 .split h3{font-size:32px}
 .tools{grid-template-columns:repeat(2,1fr);gap:8px}
 .tools li{padding:14px}.tools strong{font-size:19px}
 .filter-row{align-items:start;flex-direction:column}
-.gallery{padding-block:70px}.project:not(:last-child){margin-bottom:90px}
+.gallery{padding-block:44px}
 }
 @media(max-width:600px){
 .brand span+span{display:none}
@@ -272,3 +290,5 @@ html:has(#project-dialog[open]){overflow:hidden;scroll-behavior:auto}
 .categories button:before{width:3cqw;height:3cqw}
 .sales-metrics strong{font-size:6cqw}
 }
+
+@media(min-width:801px) and (max-width:960px){.project,.project:nth-child(even){grid-template-columns:1fr;gap:20px}.project:nth-child(even) .visual{order:0}.project-summary{max-width:68ch}}
