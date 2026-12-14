@@ -86,7 +86,7 @@ h2{font-size:min(6vw,108px);font-weight:800}
 .split h3{font:500 2.8vw/1.18 Archivo;letter-spacing:-.055em;margin-top:28px}
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);margin:36px 0;padding-top:32px}
 .notes p{font:12px/1.95 var(--mono)}
-.split a{display:inline-block;padding-bottom:12px;border-bottom:1px solid}
+.split a,.project-link{display:inline-block;padding-bottom:12px;border-bottom:1px solid}
 .heading{align-items:end;border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:32px}
 .heading p:before{content:'';display:block;background:var(--red);width:48px;height:1px;margin-bottom:22px}
 .groups,.filters{flex-wrap:wrap;gap:12px 24px}
@@ -154,13 +154,9 @@ details[open] .detail-plus{transform:rotate(45deg)}
 }
 
 
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.intro-foot a,.project-link,.email-link,#copy-email,.contact-links a{display:inline-flex;align-items:center;gap:10px}
+.intro-foot a,.email-link,#copy-email,.contact-links a{display:inline-flex;align-items:center;gap:10px}
 .intro-foot a{gap:6px}
 .intro-foot svg{width:16px;height:16px}
-.project-link{border:1px solid #534f47;border-radius:6px;padding:12px 16px;font:600 15px 'Inter Tight';transition:background .2s,color .2s}
-.project-link:hover,.project-link:focus-visible{background:var(--paper);color:#080808}
-.project-link>span:last-child{margin-left:6px;color:var(--red);font-size:18px}
 .contact-actions{display:grid;grid-template-columns:1.2fr .8fr;column-gap:4vw;align-items:center}
 .email-row,.contact-links{display:flex;align-items:center;gap:14px}
 .email-row{justify-content:space-between}
@@ -272,13 +268,5 @@ html:has(#project-dialog[open]){overflow:hidden;scroll-behavior:auto}
 .categories button:before{width:3cqw;height:3cqw}
 .sales-metrics strong{font-size:6cqw}
 }
-
-/* Align the GitHub link with the bottom of the visual when space permits. */
-@media(min-width:801px){
-  .project-body{align-self:stretch;display:flex;flex-direction:column}
-  .project-body .tags,.project-body details{margin-top:0}
-  .project-body .project-link{align-self:flex-start;margin-top:auto}
-}
-@media(max-width:800px){
-  .project-body .project-link{display:flex;width:fit-content;margin-inline:auto}
-}
+.project-link{font:10px/1.6 var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.project-body>small,.project .eyebrow{font:10px/1.6 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
